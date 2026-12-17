@@ -1,0 +1,10 @@
+# Windows installers and generated Electron packaging output are hosted as GitHub Release assets.
+/releases/
+
+# Static Electron export is generated separately from the Next.js website.
+/.next-desktop/
+
+# Local secrets, Vercel metadata, and compiler cache are never website deployment inputs.
+/.vercel/
+/.env*
+/tsconfig.tsbuildinfo
