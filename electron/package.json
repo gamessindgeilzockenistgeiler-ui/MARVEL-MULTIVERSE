@@ -1,0 +1,8 @@
+{
+  "name": "marvel-multiverse-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "productName": "MARVEL MULTIVERSE",
+  "description": "Eigenständige Windows-Anwendung für MARVEL MULTIVERSE.",
+  "main": "main.cjs"
+}
