@@ -468,3 +468,10 @@ Dieser Abschnitt aktualisiert die vorherigen Vercel-Statusnotizen: Das Vercel-Pr
 - Produktionsdeploy wurde mit der vorhandenen Projektverknüpfung gestartet. Vercel erstellte Deployment `dpl_CvzvXrvtMpLBoAqsRPkNJwCv8cFJ`, setzte es aber auf **BLOCKED** und vergab keine Produktions-URL: „The commit author doesn't have access to this team“ (`TEAM_ACCESS_REQUIRED`). Es wurde nichts live geschaltet.
 - Erforderlich ist, dass ein berechtigtes Teammitglied die Berechtigung des Commit-Autors für dieses Vercel-Team herstellt oder ein autorisiertes Teammitglied die Veröffentlichung ausführt. Keine Zugangsdaten wurden angefordert. Nach Freigabe den Deploy erneut ausführen und die Live-Datei sowie Sitemap/robots.txt per HTTPS prüfen.
 - Die Änderungen wurden nach erfolgreichem Fast-Forward als Commit `d92c1b5` auf GitHub `main` gepusht. Die Projektverknüpfung hat weiterhin kein automatisches Git-Deployment; dieser Push änderte die Live-Website deshalb nicht. Die Produktionsdomain und Search-Console-Verifizierung bleiben bis zu einem freigegebenen Deployment unverändert/offen.
+
+## Vercel-Commitidentität korrigiert — erneuter Produktionsdeploy vorbereitet — 18. Dezember 2026
+
+- Nutzer hat die Verwendung des mit Vercel verknüpften GitHub-Kontos ausdrücklich bestätigt. Vercel weist die Adresse des Nutzers als bestätigten Team-OWNER aus und verknüpft sie mit dem GitHub-Konto `tommyyyyyyyyyyyyyyyyyyyyyyyyyy`.
+- Ursache des vorigen Blocks: Der vorherige Commit stammte von `gamessindgeilzockenistgeiler-ui`, das nicht Mitglied dieses Vercel-Teams ist. Ein neuer Fortschritts-Commit wird daher mit dem bestätigten Vercel-verknüpften GitHub-Konto als Autor erstellt.
+- Zum Schutz der persönlichen Gmail-Adresse wird die von GitHub für dieses Konto vorgesehene ID-basierte Noreply-Adresse verwendet. GitHub dokumentiert dieses Format unter [E-Mail-Adressenreferenz](https://docs.github.com/en/account-and-profile/reference/email-addresses-reference). Die private Gmail-Adresse wird nicht in die öffentliche Git-Historie geschrieben.
+- Vercel-Deploy und Live-Prüfung folgen nach dem Commit; bis dahin bleibt die Veröffentlichung offen.
