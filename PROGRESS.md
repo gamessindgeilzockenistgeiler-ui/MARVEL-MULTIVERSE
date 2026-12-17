@@ -333,3 +333,31 @@ Dieser Abschnitt aktualisiert die vorherigen Hinweise „keine echten Downloadli
 - Das Anlegen/Verbinden des Projekts mit `gamessindgeilzockenistgeiler-ui/MARVEL-MULTIVERSE` wurde mit dem ausgewählten Team versucht. Vercel antwortete `400 repo_not_found` und meldete, dass das GitHub-Repository nicht gefunden wird oder für die Vercel-GitHub-Integration nicht zugänglich ist. Daher wurde kein Vercel-Projekt angelegt und kein Deploy gestartet.
 - Nächster erforderlicher Schritt des Repository-Eigentümers: der offiziellen Vercel-GitHub-App Zugriff auf genau dieses Repository geben (GitHub **Settings → Applications → Installed GitHub Apps → Vercel → Configure → Repository access → MARVEL-MULTIVERSE hinzufügen → Save**). Die offizielle [Vercel-Anleitung für fehlenden GitHub-Repository-Zugriff](https://vercel.com/docs/git/vercel-for-github#grant-the-vercel-github-app-access-to-the-repository) beschreibt denselben Freigabeschritt.
 - Danach Projekt `marvel-multiverse` im ausgewählten Vercel-Team mit GitHub-Repository verbinden, Next.js-Standardbuild und `main`-Produktionsbranch prüfen, Deploy auslösen und Live-Seite/Downloads testen. Bis dahin gibt es keine Vercel-Live-URL und keine bestätigte Veröffentlichung.
+
+## Produktionswebsite auf Vercel veröffentlicht — 17. Dezember 2026
+
+Dieser Abschnitt aktualisiert die vorherigen Vercel-Statusnotizen: Das Vercel-Projekt wurde erstellt und die Website ist über einen direkten Produktions-Deploy erreichbar. Die automatische GitHub-Verknüpfung bleibt separat offen.
+
+### Projekt und Deployment
+
+- Vercel-Projekt `marvel-multiverse`, Framework **Next.js**, Root Directory `.`; Vercel erkannte `npm run build`, den Next.js-Standard-Output und den Paketmanager-Lockfile automatisch.
+- Das lokale Projekt wurde mit dem Vercel-Projekt verknüpft. Die offizielle Vercel-CLI `69.4.0` wurde zur direkten Produktionseinspielung verwendet; die CLI-Anmeldung erfolgte über die offizielle Gerätefreigabe. Lokal angelegte Vercel-Metadaten und `.env.local` sind ignoriert und wurden nicht mit hochgeladen.
+- Erster CLI-Upload wurde vor Veröffentlichung wegen einer Quellpaketgröße von mehr als 100 MB abgewiesen. Das Dry-Run-Manifest zeigte **982.268.062 Bytes / 2.160 Dateien**, überwiegend `/releases/` (947.126.162 Bytes) und `.next-desktop/` (33.751.365 Bytes). Es wurde dabei keine Website veröffentlicht.
+- `.vercelignore` schließt jetzt `/releases/`, `/.next-desktop/`, `/.vercel/`, `/.env*` und `tsconfig.tsbuildinfo` aus. Der erneute Dry-Run enthielt **76 Dateien / 1,13 MiB**; weder `.exe` noch `win-unpacked`, lokale Umgebungsdateien oder Desktop-Export waren im Uploadmanifest.
+- Produktionsdeploy **READY**: [https://marvel-multiverse-nine.vercel.app](https://marvel-multiverse-nine.vercel.app). Deployment-ID `dpl_5F2QuDQhhPVC6sUJbtAs2x3WdfGt`; Buildphase laut CLI 34,5 Sekunden. Vercel hat den Produktionsalias zugewiesen.
+- Der Website-Code enthält bereits die verifizierten GitHub-Release-URLs als Standardwerte. Zusätzliche Vercel-Environment-Variablen sind für die Downloads nicht erforderlich.
+
+### Live-Prüfung
+
+- Öffentliche HTTPS-GETs: Startseite `/`, `/timeline`, `/watchlist` und `/my-list` antworteten jeweils mit **200**.
+- Die ausgelieferte Startseiten-HTML enthält beide exakten öffentlichen Release-URLs in den `href`-Attributen der Downloadkarten.
+- Beide Links wurden erneut mit HEAD über die GitHub-Weiterleitung geprüft: jeweils **302 → 200**, korrekte Dateigröße, `application/octet-stream` und `Content-Disposition: attachment` mit dem zugehörigen Dateinamen.
+  - Installer: 128.523.704 Bytes, `MARVEL-MULTIVERSE-Setup.exe`.
+  - Portable: 409.572.425 Bytes, `MARVEL-MULTIVERSE.exe`.
+- Die öffentliche Vercel-Domain antwortet ohne Vercel-Anmeldung. Die Release-Binaries wurden nicht nach Vercel kopiert, nicht neu gebaut und nicht verändert.
+
+### Noch offene GitHub-Automatik
+
+- Das Vercel-Projekt ist live, aber noch nicht mit dem GitHub-Repository als Git-Deploymentquelle verbunden. Nach der vom Nutzer bestätigten Repository-Freigabe lieferten sowohl Vercel-API (`create_git_project`) als auch `vercel git connect` weiterhin `repo_not_found`/fehlenden Repository-Zugriff.
+- Der Produktions-Deploy wurde deshalb aus dem lokalen, gepushten Projektstand ausgeführt. Spätere Pushes nach `main` starten derzeit **keinen automatischen Vercel-Deploy**. Die manuelle Produktionsveröffentlichung ist abgeschlossen; für Auto-Deploy muss in der Vercel-Git-Integration das richtige GitHub-Konto bzw. die Repository-Installation sichtbar sein und `gamessindgeilzockenistgeiler-ui/MARVEL-MULTIVERSE` ausgewählt werden. Die [Vercel-Anleitung zur GitHub-Integration](https://vercel.com/docs/git/vercel-for-github) beschreibt die Kontowahl und Repository-Zugriffsprüfung.
+- Die Release-Dateien und der Tag `marvel` wurden nicht angefasst. Die jüngste Quellcode-Ergänzung für das Deployment (`.vercelignore`) wurde auf `main` veröffentlicht; der bestehende Tag bleibt weiterhin auf dem ursprünglichen Release-Commit.
