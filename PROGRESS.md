@@ -326,3 +326,10 @@ Dieser Abschnitt aktualisiert die vorherigen Hinweise „keine echten Downloadli
 - GitHub-Push lief als Fast-Forward auf `main`; Vorab-`--dry-run` zeigte denselben Zielbranch. Danach wurden Remote-`main` und der unveränderte Remote-Tag `marvel` erneut gelesen.
 - TypeScript, ESLint und Next.js-Produktionsbuild waren im vorherigen Quellstand erfolgreich. Für den GitHub-Upload wurden nur README und `.gitignore` geändert; Anwendungsquellcode blieb unverändert.
 - Offen: Vercel-Verbindung autorisieren, Vercel-Produktionsprojekt anlegen/verbinden, Deploymentstatus und Domain prüfen, Live-Startseite und beide Downloadlinks per HTTP testen und dieses Protokoll mit dem Ergebnis aktualisieren.
+
+## Vercel-Konto verbunden; GitHub-Repository-Zugriff noch freizugeben — 17. Dezember 2026
+
+- Die Vercel-Verbindung ist jetzt autorisiert. Lesend wurden das angemeldete Vercel-Konto, dessen einziges zugängliches Team und die vorhandenen Projekte geprüft; es existiert noch kein Projekt `marvel-multiverse`.
+- Das Anlegen/Verbinden des Projekts mit `gamessindgeilzockenistgeiler-ui/MARVEL-MULTIVERSE` wurde mit dem ausgewählten Team versucht. Vercel antwortete `400 repo_not_found` und meldete, dass das GitHub-Repository nicht gefunden wird oder für die Vercel-GitHub-Integration nicht zugänglich ist. Daher wurde kein Vercel-Projekt angelegt und kein Deploy gestartet.
+- Nächster erforderlicher Schritt des Repository-Eigentümers: der offiziellen Vercel-GitHub-App Zugriff auf genau dieses Repository geben (GitHub **Settings → Applications → Installed GitHub Apps → Vercel → Configure → Repository access → MARVEL-MULTIVERSE hinzufügen → Save**). Die offizielle [Vercel-Anleitung für fehlenden GitHub-Repository-Zugriff](https://vercel.com/docs/git/vercel-for-github#grant-the-vercel-github-app-access-to-the-repository) beschreibt denselben Freigabeschritt.
+- Danach Projekt `marvel-multiverse` im ausgewählten Vercel-Team mit GitHub-Repository verbinden, Next.js-Standardbuild und `main`-Produktionsbranch prüfen, Deploy auslösen und Live-Seite/Downloads testen. Bis dahin gibt es keine Vercel-Live-URL und keine bestätigte Veröffentlichung.
