@@ -483,3 +483,14 @@ Dieser Abschnitt aktualisiert die vorherigen Vercel-Statusnotizen: Das Vercel-Pr
 - Nutzer hat ausdrücklich zugestimmt, `tamino.s.schubarth@gmail.com` als Commit-Autoradresse zu verwenden, obwohl die Adresse dadurch in der öffentlichen GitHub-Commit-Historie sichtbar wird.
 - Die vorherige private GitHub-Noreply-Adresse wurde von Vercel nicht als Team-OWNER erkannt. Der nächste Fortschritts-Commit verwendet daher die bestätigte OWNER-E-Mail des verknüpften Kontos, um Vercels `TEAM_ACCESS_REQUIRED`-Prüfung erneut auszuführen.
 - Produktionsdeploy und Live-Prüfung folgen nach dem Commit. Die Website gilt bis zu erfolgreichem HTTP-Test weiterhin als nicht aktualisiert.
+
+## SEO- und Google-Verifizierung live veröffentlicht — 18. Dezember 2026
+
+- Commit `31fbe40` verwendet nach ausdrücklicher Nutzerfreigabe die als Vercel-OWNER bestätigte Commit-E-Mail. Die Änderung wurde nach `main` gepusht; die Google-Adresse ist damit in der öffentlichen Commit-Metadaten-Historie enthalten. Die vorherigen privaten Noreply-Versuche blieben privat und wurden von Vercel nicht anerkannt.
+- Produktionsdeploy **READY**: `dpl_2kSQ45iBtkN6giyxQCHkxub8hyEF`; Produktionsalias `https://marvel-multiverse-nine.vercel.app`.
+- Live-Prüfdatei `https://marvel-multiverse-nine.vercel.app/google5222cb65442ea715.html` antwortet HTTP 200. Der ausgelieferte Inhalt stimmt exakt mit dem von Google bereitgestellten HTML-Token überein.
+- Live-`/sitemap.xml` antwortet HTTP 200 mit `application/xml`, enthält 186 eindeutige URLs, ausschließlich den kanonischen Host, keine entfernten Rechtsrouten und keine Duplikate.
+- Live-`/robots.txt` antwortet HTTP 200, erlaubt Googlebot und verweist auf `https://marvel-multiverse-nine.vercel.app/sitemap.xml`.
+- Alle 186 URLs der Live-Sitemap wurden abgerufen und antworteten HTTP 200. Die fünf entfernten Rechtsrouten antworten jeweils HTTP 404.
+- Die Search Console wurde nicht geöffnet, kein Google-Konto verknüpft und keine Property/Sitemap eingereicht. Der manuelle Abschluss ist: Property `https://marvel-multiverse-nine.vercel.app/` in Google Search Console auswählen, **Bestätigen** (HTML-Datei-Methode) ausführen und danach `sitemap.xml` unter **Indexierung → Sitemaps** einreichen.
+- Windows-App, Electron-Projekt und EXE-Dateien blieben unverändert.
