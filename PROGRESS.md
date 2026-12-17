@@ -303,3 +303,26 @@ Dieser Abschnitt aktualisiert die vorherigen Hinweise „keine echten Downloadli
 - `README.md`
 - `.env.example`
 - `PROGRESS.md`
+
+## Website-Quellcode auf GitHub veröffentlicht — Vercel wartet auf Verbindung — 17. Dezember 2026
+
+### GitHub-Quellstand
+
+- Das Repository [gamessindgeilzockenistgeiler-ui/MARVEL-MULTIVERSE](https://github.com/gamessindgeilzockenistgeiler-ui/MARVEL-MULTIVERSE) enthielt zuvor nur eine kurze Release-Beschreibung. Der lokale Website-/Projektquellstand wurde als Commit `4b83c9422168953270457f1f99e17cb0b3579755` auf `main` veröffentlicht (**74 Dateien**, einschließlich Next.js-Anwendung, Daten, UI-Komponenten, Konfiguration, Lockfile und Projektdokumentation).
+- Vor dem Push wurde der Bestand auf häufige Credential-Muster geprüft; keine Treffer. `.env.example` bleibt enthalten, tatsächliche `.env`-Dateien, Abhängigkeiten und Build-Ausgaben bleiben ausgeschlossen.
+- `/releases/windows/` ist jetzt in `.gitignore` ausgeschlossen. Dadurch werden die lokalen EXEs und `win-unpacked` nicht als Quellcode hochgeladen; sie bleiben auf dem Rechner erhalten. Im Commit ist keine `.exe` enthalten.
+- Vor dem Push zeigte `main` auf `6a2cf47a2cc617654c5921abdfa07a59ae5ca26d`. Nach dem Push zeigt ausschließlich `main` auf den neuen Quellcode-Commit. Der vorhandene Tag `marvel` zeigt weiterhin auf `6a2cf47a2cc617654c5921abdfa07a59ae5ca26d`; es wurden keine Tags gepusht oder Releases/Assets verändert oder gelöscht.
+- Das kurze bestehende Repository-README wurde in das umfassendere lokale README überführt; Release-Downloadlinks und Nutzungs-/Entwicklungsanleitung sind enthalten.
+
+### Vercel-Status
+
+- Der Quellstand ist auf GitHub, aber am 17. Dezember 2026 wurde für dieses Repository **kein Vercel-Deployment** gefunden (`/deployments` lieferte 0 Einträge). Es gibt im lokalen Projekt keine `.vercel`-Verknüpfung, keine Vercel-CLI und keine gespeicherte Vercel-CLI-Anmeldung.
+- Der lokale Browserzugriff ist in dieser Chat-Sitzung nicht verfügbar. Für die offizielle Vercel-Anmeldung/Verknüpfung wurde deshalb die Vercel-Verbindung zur Autorisierung angeboten. Sie ist noch nicht bestätigt.
+- Bis zur Autorisierung wurden weder ein Vercel-Projekt angelegt/verbunden noch ein Produktions-Deploy gestartet. Es gibt noch keine geprüfte Live-URL; die Website wird daher hier nicht als veröffentlicht bezeichnet.
+- Nach der Vercel-Verbindung: Repository importieren bzw. Projekt verknüpfen, Root Directory `/` und Next.js-Standardbuild prüfen, `main` als Produktionsbranch verwenden, Produktionsdeploy auslösen und Live-Seite/Downloadbuttons abnehmen. Die GitHub-Downloadziele sind im Website-Code als verifizierte Standardwerte vorhanden; dafür sind keine Vercel-Environment-Variablen nötig.
+
+### Prüfungen und Fortsetzung
+
+- GitHub-Push lief als Fast-Forward auf `main`; Vorab-`--dry-run` zeigte denselben Zielbranch. Danach wurden Remote-`main` und der unveränderte Remote-Tag `marvel` erneut gelesen.
+- TypeScript, ESLint und Next.js-Produktionsbuild waren im vorherigen Quellstand erfolgreich. Für den GitHub-Upload wurden nur README und `.gitignore` geändert; Anwendungsquellcode blieb unverändert.
+- Offen: Vercel-Verbindung autorisieren, Vercel-Produktionsprojekt anlegen/verbinden, Deploymentstatus und Domain prüfen, Live-Startseite und beide Downloadlinks per HTTP testen und dieses Protokoll mit dem Ergebnis aktualisieren.
