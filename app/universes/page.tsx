@@ -1,16 +1,17 @@
 import Link from 'next/link';
-import type { Metadata } from 'next';
 import { ArrowRight, Compass, Info } from 'lucide-react';
 import { getAllUniversesWithCounts } from '@/lib/catalog';
 import { CANON_CONFIDENCE_META } from '@/lib/taxonomy';
 import { CanonBadge } from '@/components/shell/StatusBadges';
 import { UniverseProgressBar } from '@/components/progress/UniverseProgressBar';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Universen & Kontinuitäten',
+export const metadata = createPageMetadata({
+  title: 'Marvel-Universen & Filmkontinuitäten',
   description:
-    'Alle Marvel-Film- und Serienuniversen im Überblick: getrennte Kontinuitäten, Kanon-Sicherheit und empfohlener Einstieg.',
-};
+    'Entdecke Marvel-Film- und Serienuniversen mit getrennten Kontinuitäten und transparent markierten Kanon-Zuordnungen.',
+  path: '/universes',
+});
 
 export default function UniversesPage() {
   const universes = getAllUniversesWithCounts();

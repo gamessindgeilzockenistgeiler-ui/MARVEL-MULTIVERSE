@@ -361,3 +361,109 @@ Dieser Abschnitt aktualisiert die vorherigen Vercel-Statusnotizen: Das Vercel-Pr
 - Das Vercel-Projekt ist live, aber noch nicht mit dem GitHub-Repository als Git-Deploymentquelle verbunden. Nach der vom Nutzer bestätigten Repository-Freigabe lieferten sowohl Vercel-API (`create_git_project`) als auch `vercel git connect` weiterhin `repo_not_found`/fehlenden Repository-Zugriff.
 - Der Produktions-Deploy wurde deshalb aus dem lokalen, gepushten Projektstand ausgeführt. Spätere Pushes nach `main` starten derzeit **keinen automatischen Vercel-Deploy**. Die manuelle Produktionsveröffentlichung ist abgeschlossen; für Auto-Deploy muss in der Vercel-Git-Integration das richtige GitHub-Konto bzw. die Repository-Installation sichtbar sein und `gamessindgeilzockenistgeiler-ui/MARVEL-MULTIVERSE` ausgewählt werden. Die [Vercel-Anleitung zur GitHub-Integration](https://vercel.com/docs/git/vercel-for-github) beschreibt die Kontowahl und Repository-Zugriffsprüfung.
 - Die Release-Dateien und der Tag `marvel` wurden nicht angefasst. Die jüngste Quellcode-Ergänzung für das Deployment (`.vercelignore`) wurde auf `main` veröffentlicht; der bestehende Tag bleibt weiterhin auf dem ursprünglichen Release-Commit.
+
+## Rechtliche Informationsseiten angelegt — Entwurf, Freigabe und Live-Deploy ausstehend — 17. Dezember 2026
+
+### Änderungen
+
+- Neue eigenständige App-Router-Seiten: `/impressum`, `/datenschutz`, `/agb`, `/kontakt` und `/urheberrecht`.
+- Gemeinsame, responsive Seitenhülle mit lesbaren Inhaltskarten, dunklem Rot-/Graphit-Design, dezentem Einstiegseffekt, Fokuszuständen, 44-px-Navigationszielen und reduzierter Bewegung bei `prefers-reduced-motion`.
+- Footer enthält den Bereich **Rechtliches** mit Links zu allen fünf Seiten. Jede Rechtsseite hat dieselben Links für direkte Navigation.
+- Betreiber-, Kontakt-, Verantwortlichen- und Prüfungsdaten stehen sichtbar als `[ANGABE ERFORDERLICH]`-Platzhalter. Jede Seite trägt einen klaren Entwurfs- und Veröffentlichungshinweis.
+- Die AGB-Seite behauptet keine Vertragsbedingungen und kennzeichnet, dass im geprüften Website-Code kein Shop, Checkout, Nutzerkonto oder kostenpflichtiger Plan vorhanden ist. Ob für kostenlose Website/App, Downloads oder spätere Leistungen Nutzungsbedingungen/EULA erforderlich sind, bleibt ausdrücklich zu prüfen.
+- Die Desktop-App, Electron-Konfiguration, Veröffentlichungsdateien und Windows-EXEs wurden nicht geändert, gebaut, neu veröffentlicht oder ersetzt. Die gemeinsamen Website-Komponenten können bei einem künftigen Neubau auch in der App erscheinen; es wurde kein App-Neubau durchgeführt.
+
+### Technische Bestandsaufnahme für die Datenschutzseite
+
+- `lib/progress-storage.ts` verwendet den `localStorage`-Schlüssel `marvel-multiverse:watchlist:v1`. Gespeichert werden können Titel-/Watch-Status, optionale Notizen, Episodennummern, Favoriten-IDs und Zeitstempel.
+- Laut aktuellem Quellcode gehen diese Watchlist-Daten nicht an ein Website-Backend; ein Konto, eine Datenbank und Cloud-Synchronisierung sind nicht eingerichtet. JSON Import/Export läuft über die lokalen Projektfunktionen. Der Windows-App-Speicher ist ein separates lokales App-Profil.
+- Die Codeprüfung fand keine Kontaktformulare, Analyse-/Werbe-/Social-Skripte, Consent-Bibliothek, extern eingebettete Medien oder remote geladene Schriften. Vercel Web Analytics war laut Projektabfrage nicht aktiviert. Externe Quellen und GitHub-Release-Dateien sind Links; es erfolgt beim bloßen Seitenaufruf kein entsprechendes Medien-Embedding.
+- Vercel-Team/Tarif wurde am 17. Dezember 2026 über die verbundene offizielle Vercel-Schnittstelle geprüft: Team **Hobby**. Vercel dokumentiert für Hobby eine Runtime-Log-Aufbewahrung von einer Stunde. Die tatsächliche Erfassung/Abdeckung und Projektkonfiguration ist separat zu bestätigen.
+- Vercels veröffentlichtes Data Processing Addendum erklärt, für Pro- und Enterprise-Kunden zu gelten. Für das verwendete Hobby-Team wird daher keine DPA-Abdeckung unterstellt. Vertragsrolle, Unterauftragnehmer, Datenregionen, Übermittlungsgrundlagen und die geeignete Hosting-/Vertragslösung sind vor Freigabe zu prüfen.
+- Die lokale Watchlist-Speicherung ist nach § 25 TDDDG separat zu bewerten. Der Entwurf behauptet nicht, dass die Ausnahme für ausdrücklich gewünschte und unbedingt erforderliche Funktionen sicher greift; falls nicht, muss eine geeignete Einwilligung vor Speicherung umgesetzt werden.
+
+### Rechtsquellen zur Prüfung
+
+- [§ 5 DDG – Allgemeine Informationspflichten](https://www.gesetze-im-internet.de/ddg/__5.html).
+- [§ 18 MStV – Informationspflichten und Auskunftsrechte](https://www.gesetze-bayern.de/Content/Document/MStV-18); insbesondere mögliche zusätzliche Benennung einer verantwortlichen Person bei journalistisch-redaktionellen Angeboten bleibt ein Einordnungs- und Prüfpunkt.
+- [DSGVO (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu), einschließlich Informationspflichten nach Art. 13, Rechtsgrundlagen und Betroffenenrechten.
+- [§ 25 TDDDG](https://www.gesetze-im-internet.de/ttdsg/__25.html) zur Speicherung/Auslesung von Informationen auf Endgeräten.
+- [§ 305 BGB](https://www.gesetze-im-internet.de/bgb/__305.html) zur Einbeziehung von AGB.
+- [Vercel Privacy Notice](https://vercel.com/legal/privacy-notice), [Data Processing Addendum](https://vercel.com/legal/dpa) und [Runtime Logs](https://vercel.com/docs/logs/runtime).
+- [Datenschutzkonferenz – deutsche Aufsichtsbehörden](https://www.datenschutzkonferenz-online.de/datenschutzaufsichtsbehoerden.html); die zuständige Behörde kann ohne geklärten Sitz des Verantwortlichen nicht eingetragen werden.
+
+### Prüfung
+
+- `npx tsc --noEmit` — bestanden.
+- `npm run lint` — bestanden.
+- `npm run build` — bestanden; Next.js hat alle fünf neuen Seiten statisch erzeugt, insgesamt 202 statische Seiten im Build.
+- Lokaler Produktionsserver: `/impressum`, `/datenschutz`, `/agb`, `/kontakt` und `/urheberrecht` antworteten jeweils mit HTTP 200; jede Seite enthielt alle fünf Rechtslinks im Footer. Die Startseite antwortete mit HTTP 200 und enthielt die bestehenden, korrekten Installer- und Portable-GitHub-Release-Ziele.
+- `git diff --check` — bestanden.
+- Eine echte visuelle Desktop-/Smartphone-Prüfung in Browseransichten (einschließlich Hoch-/Querformat) war nicht möglich: Der Browser-Connector meldete, dass lokaler Browserzugriff für diese Sitzung nicht verfügbar ist. Daher werden keine visuellen Geräteprüfungen als bestanden ausgegeben; sie bleiben vor Freigabe auszuführen.
+- Kein Vercel-Preview- oder Produktionsdeployment ausgelöst. Die Live-Website bleibt auf dem zuvor veröffentlichten Stand; die neuen Rechtsseiten sind derzeit nur im lokalen Arbeitsbaum.
+- Keine Änderungen wurden committed oder gepusht. Die Seiten enthalten noch Platzhalter; um unbeabsichtigte öffentliche Vorschau-/Produktionsveröffentlichung auszuschließen, bleibt dieser Entwurf lokal.
+
+### Vor Freigabe noch erforderlich
+
+1. Mit einer erziehungsberechtigten Person tatsächlichen Betreiber, Rechtsform/Vertretung (falls zutreffend), geeignete Anschrift, freigegebene E-Mail und gegebenenfalls verantwortliche Person nach § 18 Abs. 2 MStV klären. Keine Privatanschrift ohne deren ausdrückliche und informierte Freigabe veröffentlichen.
+2. Verantwortlichen, Rechtsgrundlage(n), konkrete Interessenabwägung, Aufbewahrung, Datenschutzkontakt und zuständige Aufsichtsbehörde festlegen; E-Mail-Dienst/Verarbeitung bei Kontaktaufnahme ergänzen.
+3. Die Vercel-Hobby-Vertrags-/Auftragsverarbeitung, mögliche Drittlandtransfers, Unterauftragnehmer, Log- und Tracing-Einstellungen sowie Speicherfristen prüfen. Falls nötig, eine passende Hosting- und Vertragskonfiguration wählen.
+4. § 25 TDDDG für den Watchlist-Local-Storage rechtlich bewerten und gegebenenfalls einen Einwilligungs-/Widerrufsmechanismus entwickeln, bevor Daten gespeichert werden.
+5. Entscheiden, ob Nutzungsbedingungen/AGB bzw. eine Windows-App-Lizenz erforderlich sind; redaktionelle MStV-Einordnung prüfen.
+6. Nach Vervollständigung und Freigabe die Browser-/Geräteansichten auf Desktop, Smartphone hoch/quer und die Footer-Navigation visuell prüfen; anschließend erneut TypeScript, ESLint und Produktionsbuild ausführen. Erst danach die freigegebenen Seiten deployen.
+
+## SEO-Indexierung vorbereitet — lokaler Stand geprüft, Veröffentlichung ausstehend — 18. Dezember 2026
+
+### Sitemap, robots.txt und Metadaten
+
+- Next.js-Metadatenrouten `app/sitemap.ts` und `app/robots.ts` erzeugen `/sitemap.xml` beziehungsweise `/robots.txt`.
+- Sitemap enthält **191 eindeutige kanonische URLs** auf `https://marvel-multiverse-nine.vercel.app`: Startseite, Timeline, Watchlist, Universen- und Quellenübersicht, fünf Rechtsseiten, 16 Universumsseiten und 165 Detailseiten mit Status `released`, `announced`, `delayed` oder `cancelled`. Unklare Statuswerte (`reported`, `rumored`, `inactive_uncertain`, `unknown`) werden nicht als Suchseiten aufgenommen.
+- Alle Sitemap-Einträge verwenden das belegte Inhaltsänderungsdatum `2026-12-17` (Code-/Inhaltsänderungen und tatsächliche Bearbeitung der Rechtsentwürfe), nicht den Build-Zeitpunkt. Pfade werden dedupliziert.
+- `robots.txt` erlaubt Googlebot und anderen Crawlern den Zugriff auf `/` und nennt `https://marvel-multiverse-nine.vercel.app/sitemap.xml`; es gibt keine versehentlichen Bereichssperren.
+- Seiten erhalten individuelle Titel und Beschreibungen, Canonical-URLs, Open-Graph-Daten sowie Twitter-Karten-Metadaten. Die Timeline trägt den Titel **„Marvel Master Timeline – Filme & Serien chronologisch“**. `/my-list` ist wegen der persönlichen, lokalen Watchlist mit `noindex,follow` versehen und nicht in der Sitemap.
+- Canonical-Basis ist ausschließlich `https://marvel-multiverse-nine.vercel.app`. Für die Homepage wird die Domain ohne abschließenden Schrägstrich ausgegeben; die übrigen URLs verwenden eindeutige Pfade.
+
+### Lokale Prüfung
+
+- `npx tsc --noEmit` — bestanden.
+- `npm run lint` — bestanden.
+- `npm run build` — bestanden; Next.js hat `/robots.txt` und `/sitemap.xml` als statische Metadatenrouten erzeugt.
+- Lokaler Produktionsserver: Sitemap HTTP 200 mit `application/xml`; XML parsebar, **191 URLs**, keine Duplikate, fehlenden `lastmod`-Werte oder abweichenden Origins. Alle 191 Zielrouten antworteten HTTP 200 und lieferten eine passende selbstreferenzierende Canonical-URL sowie Open-Graph-Titel, Beschreibung und `og:url`.
+- `/robots.txt` antwortete HTTP 200 und enthielt die Googlebot-Regel sowie die kanonische Sitemap-Adresse. `/my-list` lieferte `noindex, follow`.
+- `git diff --check` — bestanden.
+
+### Live- und Veröffentlichungsstatus
+
+- Die bestehende Live-Website wurde geprüft: `/robots.txt`, `/sitemap.xml` sowie die fünf Rechtsseiten antworteten im zuletzt geprüften Live-Stand mit HTTP 404. Die SEO-Routen sind daher **lokal implementiert und geprüft, aber noch nicht live**; die Sitemap-URL kann bis zu einem späteren Deployment noch nicht eingereicht werden.
+- Es wurde kein Google-Konto angemeldet oder verknüpft und kein Verifizierungstoken erzeugt.
+- Änderungen wurden nicht gepusht oder deployed: Das Arbeitsverzeichnis enthält weiterhin uncommittete Rechtsseiten mit sichtbaren `[ANGABE ERFORDERLICH]`-Platzhaltern. Ein Deployment würde diese Entwürfe öffentlich machen, entgegen der zuvor festgelegten Freigabebedingung. Die Sitemap führt die angeforderten Rechtsseiten für den späteren freigegebenen Stand auf. Vor Veröffentlichung müssen Betreiber-/Rechtsangaben mit einer erziehungsberechtigten Person geklärt und die Rechtstexte freigegeben werden.
+- Die Windows-App, Electron-Konfiguration, EXE-Dateien und Release-Assets blieben unangetastet.
+
+### Google Search Console nach Veröffentlichung
+
+1. Nach Freigabe und Deployment die [Google Search Console](https://search.google.com/search-console/) öffnen und **Property hinzufügen** wählen. Als URL-Präfix exakt `https://marvel-multiverse-nine.vercel.app/` angeben. Eine Domain-Property benötigt DNS-Kontrolle über die Domain; `vercel.app` wird nicht vom Websitebetreiber kontrolliert.
+2. Den von Google angebotenen HTML-Datei- oder HTML-Tag-Nachweis selbst in Search Console abrufen. Den echten Google-Wert in das Projekt übernehmen und die Verifizierung abschließen. Es wurde kein Token vorab erfunden oder hinterlegt. Google beschreibt die [Verifizierung von Website-Inhaberschaft](https://support.google.com/webmasters/answer/9008080?hl=de).
+3. Nach bestätigter Property in Search Console **Indexierung → Sitemaps** öffnen, `sitemap.xml` eintragen und absenden. Die Sitemap muss dann öffentlich unter [https://marvel-multiverse-nine.vercel.app/sitemap.xml](https://marvel-multiverse-nine.vercel.app/sitemap.xml) HTTP 200 liefern. Google erklärt [Sitemap-Erstellung und -Einreichung](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap); Einreichung ist ein Crawling-Hinweis und keine Indexierungsgarantie.
+4. Nach dem Deployment Search Console sowie die Live-URLs stichprobenartig auf Zugriff, Canonicals und gewünschte Indexierbarkeit prüfen. Google erläutert die [Canonical-Auswahl](https://developers.google.com/search/docs/crawling-indexing/canonicalization).
+
+## Google Search Console-Verifizierungsdatei vorbereitet — 18. Dezember 2026
+
+- Die vom Nutzer bereitgestellte `google5222cb65442ea715.html` wurde in `public/google5222cb65442ea715.html` kopiert. Inhalt und SHA-256 wurden mit der Quelldatei verglichen; sie stimmen überein. Die Originaldatei im Downloads-Ordner blieb erhalten.
+- Erwarteter öffentlicher Prüfpfad nach einem freigegebenen Deployment: `https://marvel-multiverse-nine.vercel.app/google5222cb65442ea715.html`.
+- Die Datei wurde noch nicht live veröffentlicht und die Search-Console-Verifizierung wurde nicht ausgeführt. Die Route wird erst nach Deployment erreichbar; das bestehende Veröffentlichungs-Haltezeichen zu den ungeprüften Rechtsseiten bleibt bestehen.
+
+## Rechtsentwürfe auf Nutzerwunsch entfernt; Verifizierungsveröffentlichung vorbereitet — 18. Dezember 2026
+
+- Auf ausdrücklichen Nutzerwunsch wurden die fünf lokalen Entwurfsseiten (`/impressum`, `/datenschutz`, `/agb`, `/kontakt`, `/urheberrecht`), die gemeinsame Rechtsseiten-Komponente, deren CSS-Animationen und die Footer-Navigation entfernt. In `app/`, `components/`, `lib/` und `public/` verbleiben keine Verweise auf diese Routen oder `[ANGABE ERFORDERLICH]`-Platzhalter.
+- Die Sitemap führt keine gelöschten Rechtsseiten auf und enthält im aktuellen Stand **186 eindeutige URLs**. `robots.txt` und Canonicals bleiben auf die konfigurierte Domain ausgerichtet.
+- Nach einem frischen Build bestanden `npm run lint`, `npm run build` (199 generierte statische Routen) und `npx tsc --noEmit`. Die erste TypeScript-Prüfung vor dem Build hatte noch zwischengespeicherte generierte Next.js-Routentypen der gelöschten Seiten gemeldet; Build und anschließende TypeScript-Prüfung waren erfolgreich.
+- Lokaler Produktionsserver: `/sitemap.xml` (186 URLs), `/robots.txt` und `/google5222cb65442ea715.html` antworteten mit HTTP 200. Die XML-Sitemap hatte keine Duplikate oder falschen Origins; alle 186 URLs antworteten HTTP 200. Der Inhalt der Verifizierungsdatei stimmte exakt mit der von Google bereitgestellten Datei überein. Alle fünf entfernten Rechtsrouten antworteten HTTP 404.
+- Die Google-Datei liegt unter `public/google5222cb65442ea715.html`; erwartete Live-URL: `https://marvel-multiverse-nine.vercel.app/google5222cb65442ea715.html`.
+- Die vorhandene Vercel-Projektverknüpfung (`marvel-multiverse`) besteht; die offizielle CLI-Anmeldung funktionierte. Produktionsveröffentlichung und Search-Console-Bestätigung sind in diesem Eintrag noch ausstehend und werden erst nach erfolgreicher Live-Prüfung als abgeschlossen dokumentiert.
+- Windows-App, Electron-Projekt und vorhandene EXE-Dateien wurden nicht verändert.
+
+### Produktionsveröffentlichung durch Vercel blockiert
+
+- Der Vercel-Dry-Run enthielt 86 Dateien (1.205.808 Bytes), einschließlich `public/google5222cb65442ea715.html`; `releases/windows/`, `node_modules`, `.next`, `.next-desktop` und `.vercel` waren ausgeschlossen.
+- Produktionsdeploy wurde mit der vorhandenen Projektverknüpfung gestartet. Vercel erstellte Deployment `dpl_CvzvXrvtMpLBoAqsRPkNJwCv8cFJ`, setzte es aber auf **BLOCKED** und vergab keine Produktions-URL: „The commit author doesn't have access to this team“ (`TEAM_ACCESS_REQUIRED`). Es wurde nichts live geschaltet.
+- Erforderlich ist, dass ein berechtigtes Teammitglied die Berechtigung des Commit-Autors für dieses Vercel-Team herstellt oder ein autorisiertes Teammitglied die Veröffentlichung ausführt. Keine Zugangsdaten wurden angefordert. Nach Freigabe den Deploy erneut ausführen und die Live-Datei sowie Sitemap/robots.txt per HTTPS prüfen.

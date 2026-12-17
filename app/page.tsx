@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowDownRight, ArrowRight, Clock3, Film, GitBranch, Layers3 } from 'lucide-react';
 import { UNIVERSES } from '@/data/universes';
@@ -8,12 +7,15 @@ import { AbstractPoster } from '@/components/visual/AbstractPoster';
 import { HomeHero } from '@/components/home/HomeHero';
 import { DesktopDownloads } from '@/components/downloads/DesktopDownloads';
 import { FORMAT_LABELS, formatReleaseDate } from '@/lib/taxonomy';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: { absolute: 'MARVEL MULTIVERSE' },
+export const metadata = createPageMetadata({
+  title: 'MARVEL MULTIVERSE',
   description:
     'Entdecke Marvel-Adaptionen mit belegten Quellen, getrennten Filmuniversen, zwei Timeline-Ansichten und deiner persönlichen Watchlist.',
-};
+  path: '/',
+  absoluteTitle: true,
+});
 
 const FEATURED_UNIVERSE_IDS = [
   'mcu-main',

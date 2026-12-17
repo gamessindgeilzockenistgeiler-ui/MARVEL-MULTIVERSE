@@ -5,14 +5,31 @@ import { IntroProvider } from '@/components/visual/IntroController';
 import { SiteHeader } from '@/components/shell/SiteHeader';
 import { MobileBottomNav } from '@/components/shell/MobileBottomNav';
 import { SiteFooter } from '@/components/shell/SiteFooter';
+import { SITE_ORIGIN } from '@/lib/seo';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: 'MARVEL MULTIVERSE — Redaktionelle Watchlist, Universen & Timeline',
     template: '%s · MARVEL MULTIVERSE',
   },
   description:
     'Unabhängige, quellengebundene Watchlist für Marvel-Adaptionen über getrennte Universen, Veröffentlichungs- und Erzählreihenfolgen sowie persönlichen Fortschritt.',
+  openGraph: {
+    type: 'website',
+    locale: 'de_DE',
+    siteName: 'MARVEL MULTIVERSE',
+    title: 'MARVEL MULTIVERSE — Marvel-Filme, Serien & Watchlist',
+    description:
+      'Unabhängige, quellengebundene Watchlist für Marvel-Adaptionen, Universen und chronologische Zeitlinien.',
+    url: SITE_ORIGIN,
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'MARVEL MULTIVERSE — Marvel-Filme, Serien & Watchlist',
+    description:
+      'Unabhängige, quellengebundene Watchlist für Marvel-Adaptionen, Universen und chronologische Zeitlinien.',
+  },
 };
 
 export const viewport: Viewport = {

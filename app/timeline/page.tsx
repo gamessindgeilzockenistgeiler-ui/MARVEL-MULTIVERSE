@@ -1,12 +1,13 @@
 import { Suspense } from 'react';
-import type { Metadata } from 'next';
 import { TimelineExplorer } from '@/components/timeline/TimelineExplorer';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Marvel Master Timeline',
+export const metadata = createPageMetadata({
+  title: 'Marvel Master Timeline – Filme & Serien chronologisch',
   description:
-    'Eine gemeinsame, quellenbewusste Marvel-Zeitlinie mit Filmen und Serien, getrennten Kontinuitätsmarkierungen, Storyzweigen und transparenten Unsicherheiten.',
-};
+    'Entdecke Marvel-Filme und Serien in einer gemeinsamen Timeline nach Handlungszeit oder Veröffentlichungsdatum, mit Universumslabels und markierten Unsicherheiten.',
+  path: '/timeline',
+});
 
 export default function TimelinePage() {
   return (

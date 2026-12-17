@@ -11,6 +11,7 @@ import { matchesUniverse } from '@/lib/catalog';
 import { CanonBadge } from '@/components/shell/StatusBadges';
 import { TitleCard } from '@/components/catalog/TitleCard';
 import { UniverseProgressBar } from '@/components/progress/UniverseProgressBar';
+import { createPageMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
   return UNIVERSES.map((u) => ({ universeSlug: u.slug }));
@@ -23,11 +24,19 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { universeSlug } = await params;
   const universe = getUniverseBySlug(universeSlug);
-  if (!universe) return { title: 'Universum nicht gefunden' };
-  return {
-    title: universe.name,
+  if (!universe) {
+    return createPageMetadata({
+      title: 'Universum nicht gefunden',
+      description: 'Dieses Marvel-Universum ist im Katalog nicht vorhanden.',
+      path: `/universes/${universeSlug}`,
+      indexable: false,
+    });
+  }
+  return createPageMetadata({
+    title: `${universe.name} – Filme und Serien`,
     description: universe.summary,
-  };
+    path: `/universes/${universe.slug}`,
+  });
 }
 
 function UniverseDetailFallback() {

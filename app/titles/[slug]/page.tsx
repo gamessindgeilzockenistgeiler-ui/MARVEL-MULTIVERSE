@@ -26,6 +26,7 @@ import { AbstractPoster } from '@/components/visual/AbstractPoster';
 import { CanonBadge, ReleaseStatusBadge } from '@/components/shell/StatusBadges';
 import { WatchStateControls } from '@/components/progress/WatchStateControls';
 import { EpisodeTracker } from '@/components/progress/EpisodeTracker';
+import { createPageMetadata } from '@/lib/seo';
 
 export function generateStaticParams() {
   return TITLES.map((t) => ({ slug: t.slug }));
@@ -38,11 +39,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const title = getTitleBySlug(slug);
-  if (!title) return { title: 'Titel nicht gefunden' };
-  return {
-    title: title.titleDe,
+  if (!title) {
+    return createPageMetadata({
+      title: 'Titel nicht gefunden',
+      description: 'Dieser Marvel-Titel ist im Katalog nicht vorhanden.',
+      path: `/titles/${slug}`,
+      indexable: false,
+    });
+  }
+  return createPageMetadata({
+    title: `${title.titleDe} – Film- und Seriendetails`,
     description: title.synopsis,
-  };
+    path: `/titles/${title.slug}`,
+    indexable: !['reported', 'rumored', 'inactive_uncertain', 'unknown'].includes(
+      title.releaseStatus
+    ),
+  });
 }
 
 function TitleDetailFallback() {

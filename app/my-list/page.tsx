@@ -1,11 +1,13 @@
-import type { Metadata } from 'next';
 import { MyListDashboard } from '@/components/progress/MyListDashboard';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Meine Liste & Fortschritt',
+export const metadata = createPageMetadata({
+  title: 'Meine Watchlist & Serienfortschritt',
   description:
-    'Verwalte deine persönliche Watchlist, Serienfortschritt pro Staffel und Episode, Favoriten sowie JSON Export & Import.',
-};
+    'Verwalte deine persönliche Marvel-Watchlist, Episodenstände, Favoriten sowie lokalen JSON-Export und -Import.',
+  path: '/my-list',
+  indexable: false,
+});
 
 export default function MyListPage() {
   return (

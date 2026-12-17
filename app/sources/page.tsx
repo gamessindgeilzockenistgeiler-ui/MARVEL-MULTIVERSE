@@ -1,15 +1,16 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BookOpen, ExternalLink, Scale, ShieldCheck } from 'lucide-react';
 import { RESEARCH_CHECKED_AT, SOURCES } from '@/data/sources';
 import { CANON_CONFIDENCE_META, RELEASE_STATUS_META } from '@/lib/taxonomy';
 import { CanonBadge, ReleaseStatusBadge } from '@/components/shell/StatusBadges';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Quellen & Methodik',
+export const metadata = createPageMetadata({
+  title: 'Quellen & Methodik der Marvel-Watchlist',
   description:
-    'Redaktionelle Regeln zu Veröffentlichungsdaten, Projektstatus, Kanon-Zuordnungen, Bildrechten und Quellenprüfung von MARVEL MULTIVERSE.',
-};
+    'Quellenverzeichnis und redaktionelle Regeln für Marvel-Veröffentlichungsdaten, Projektstatus, Kontinuitäten, Bildrechte und Kanon-Zuordnungen.',
+  path: '/sources',
+});
 
 export default function SourcesPage() {
   const primarySources = SOURCES.filter((s) => s.sourceType === 'primary');

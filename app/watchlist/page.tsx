@@ -1,12 +1,13 @@
 import { Suspense } from 'react';
-import type { Metadata } from 'next';
 import { CatalogExplorer } from '@/components/catalog/CatalogExplorer';
+import { createPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Entdecken & Katalog',
+export const metadata = createPageMetadata({
+  title: 'Marvel-Filme & Serien entdecken',
   description:
-    'Durchsuche und filtere alle kuratierten Marvel-Adaptionen nach Universum, Format, Status, Erzählzeitraum, Kanon-Sicherheit und persönlichem Fortschritt.',
-};
+    'Durchsuche und filtere den Marvel-Katalog nach Universum, Film oder Serie, Veröffentlichungsstatus, Handlungszeit und Kanon-Sicherheit.',
+  path: '/watchlist',
+});
 
 export default function WatchlistPage() {
   return (
