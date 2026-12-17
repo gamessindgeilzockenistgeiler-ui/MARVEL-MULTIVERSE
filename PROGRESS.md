@@ -494,3 +494,10 @@ Dieser Abschnitt aktualisiert die vorherigen Vercel-Statusnotizen: Das Vercel-Pr
 - Alle 186 URLs der Live-Sitemap wurden abgerufen und antworteten HTTP 200. Die fünf entfernten Rechtsrouten antworten jeweils HTTP 404.
 - Die Search Console wurde nicht geöffnet, kein Google-Konto verknüpft und keine Property/Sitemap eingereicht. Der manuelle Abschluss ist: Property `https://marvel-multiverse-nine.vercel.app/` in Google Search Console auswählen, **Bestätigen** (HTML-Datei-Methode) ausführen und danach `sitemap.xml` unter **Indexierung → Sitemaps** einreichen.
 - Windows-App, Electron-Projekt und EXE-Dateien blieben unverändert.
+
+## Website-Favicon auf MARVEL MULTIVERSE aktualisiert — 18. Dezember 2026
+
+- Das bisherige `app/favicon.ico` zeigte das Next.js-Standard-„N“. Es wurde durch das bereits vorhandene eigene Markenicon aus `assets/marvel-multiverse.ico` ersetzt; SHA-256 beider Dateien stimmt überein. Kein neues Logo oder geschütztes Marvel-Filmlogo wurde eingeführt.
+- Next.js 16 verarbeitet `app/favicon.ico` automatisch als Root-Favicon für den Browser-Tab.
+- `npm run lint`, `npm run build` (199 generierte Routen), `npx tsc --noEmit` und `git diff --check` — bestanden.
+- Live-Veröffentlichung und HTTPS-Prüfung des Favicon-Links stehen nach dem Commit noch aus. Windows-App-Paketierung und EXE-Dateien wurden nicht geändert.
