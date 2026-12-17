@@ -477,3 +477,9 @@ Dieser Abschnitt aktualisiert die vorherigen Vercel-Statusnotizen: Das Vercel-Pr
 - GitHub bestätigt die Zuordnung des Commits `23f930f` zum Vercel-verknüpften GitHub-Konto. Vercel hat den erneuten Produktionsdeploy dennoch mit `TEAM_ACCESS_REQUIRED` blockiert (Deployment `dpl_GShYVkBFZZMBjNRqLV9nar2ovChB`); es wurde keine Produktions-URL vergeben.
 - Die von Vercel benötigte Zuordnung lässt sich mit der privaten Noreply-Adresse offenbar nicht erfüllen. Die persönliche Gmail-Adresse wurde nicht in GitHub geschrieben. Ein weiterer Versuch mit der Gmail-Adresse als Commit-Autor würde sie öffentlich in der Git-Historie offenlegen und wird erst nach ausdrücklicher Freigabe durchgeführt.
 - Live-Prüfdatei, Sitemap und `robots.txt` sind weiterhin nicht veröffentlicht. Der letzte Vercel-Fehler nennt erneut fehlenden Teamzugriff des Commit-Autors.
+
+## Öffentliche Verwendung der Vercel-Konto-E-Mail freigegeben — erneuter Deploymentversuch — 18. Dezember 2026
+
+- Nutzer hat ausdrücklich zugestimmt, `tamino.s.schubarth@gmail.com` als Commit-Autoradresse zu verwenden, obwohl die Adresse dadurch in der öffentlichen GitHub-Commit-Historie sichtbar wird.
+- Die vorherige private GitHub-Noreply-Adresse wurde von Vercel nicht als Team-OWNER erkannt. Der nächste Fortschritts-Commit verwendet daher die bestätigte OWNER-E-Mail des verknüpften Kontos, um Vercels `TEAM_ACCESS_REQUIRED`-Prüfung erneut auszuführen.
+- Produktionsdeploy und Live-Prüfung folgen nach dem Commit. Die Website gilt bis zu erfolgreichem HTTP-Test weiterhin als nicht aktualisiert.
