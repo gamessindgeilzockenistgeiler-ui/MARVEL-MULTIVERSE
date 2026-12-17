@@ -500,4 +500,6 @@ Dieser Abschnitt aktualisiert die vorherigen Vercel-Statusnotizen: Das Vercel-Pr
 - Das bisherige `app/favicon.ico` zeigte das Next.js-Standard-„N“. Es wurde durch das bereits vorhandene eigene Markenicon aus `assets/marvel-multiverse.ico` ersetzt; SHA-256 beider Dateien stimmt überein. Kein neues Logo oder geschütztes Marvel-Filmlogo wurde eingeführt.
 - Next.js 16 verarbeitet `app/favicon.ico` automatisch als Root-Favicon für den Browser-Tab.
 - `npm run lint`, `npm run build` (199 generierte Routen), `npx tsc --noEmit` und `git diff --check` — bestanden.
-- Live-Veröffentlichung und HTTPS-Prüfung des Favicon-Links stehen nach dem Commit noch aus. Windows-App-Paketierung und EXE-Dateien wurden nicht geändert.
+- Favicon-Commit `8c8d213` wurde auf GitHub `main` gepusht. Produktionsdeploy **READY**: `dpl_EcWCcLgUasbpM1myXVN2bZYe9PpN`; Alias `https://marvel-multiverse-nine.vercel.app`.
+- Die Live-Startseite liefert HTTP 200 und bindet `<link rel="icon" href="/favicon.ico?favicon.13uwp-b_jylhu.ico" sizes="256x256" type="image/x-icon"/>` ein. Die Icon-Datei liefert HTTP 200 (44.944 Bytes); SHA-256 stimmt exakt mit `app/favicon.ico` und `assets/marvel-multiverse.ico` überein.
+- Live-Sitemap und `robots.txt` liefern weiterhin HTTP 200. Windows-App-Paketierung und EXE-Dateien wurden nicht geändert.
